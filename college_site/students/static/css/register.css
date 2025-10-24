@@ -1,0 +1,90 @@
+/* Жалпы фон және орналасу */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #74b9ff 0%, #a29bfe 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Негізгі контейнер */
+.register-card {
+    background: #fff;
+    padding: 40px 45px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    width: 380px;
+    text-align: center;
+    animation: fadeIn 0.6s ease;
+}
+
+/* Тақырып */
+.register-card h2 {
+    font-size: 26px;
+    margin-bottom: 25px;
+    color: #2d3436;
+}
+
+/* Форма элементтері */
+form p {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+form input, form select, form textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid #dcdde1;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+form input:focus {
+    border-color: #6c5ce7;
+    box-shadow: 0 0 8px rgba(108, 92, 231, 0.3);
+}
+
+/* Батырма */
+button[type="submit"] {
+    width: 100%;
+    background: linear-gradient(90deg, #6c5ce7, #74b9ff);
+    color: #fff;
+    border: none;
+    padding: 12px 0;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+button[type="submit"]:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* Төмендегі сілтеме */
+.login-text {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #636e72;
+}
+
+.login-text a {
+    color: #0984e3;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+/* Жұмсақ анимация */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}

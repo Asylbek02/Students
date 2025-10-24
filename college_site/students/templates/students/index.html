@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список студентов</title>
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+    <div class="page">
+        <h1 class="title">Список студентов</h1>
+        <a href="{% url 'add_student' %}" class="btn">➕ Добавить студента</a>
+        <ul class="students">       
+            {% for student in students %}
+                <li class="student-card">
+                    <!-- Фото студента -->
+                    {% if student.photo %}
+                        <img src="{{ student.photo.url }}" width="100" alt="Фото {{ student.first_name }}">
+                    {% else %}
+                        <p>Фото нет</p>
+                    {% endif %}
+
+                    <!-- Информация о студенте -->
+                    <div class="name">{{ student.first_name }} {{ student.last_name }}</div>
+                    <div class="age">Возраст: {{ student.age }}</div>
+
+                    <!-- Группа -->
+                    <div class="group">
+                        Группа: 
+                        {% if student.group %}
+                            {{ student.group.name }}
+                        {% else %}
+                            <em>Не указана</em>
+                        {% endif %}
+                    </div>
+
+                    <!-- Клубы -->
+                    <div class="clubs">
+                    Клубы:
+                    {% if student.clubs.all %}
+                       {% for club in student.clubs.all %}
+                             {{ club.name }}{% if not forloop.last %}, {% endif %}
+                                {% empty %}
+                                 Не состоит ни в одном клубе
+                                 {% endfor %}
+                                {% else %}
+                                  Не состоит ни в одном клубе
+                          {% endif %}
+                    </div>
+
+
+                    <!-- Действия -->
+                    <div class="actions">
+                        <a href="{% url 'student_detail' student.id %}">Подробнее</a> |
+                        <a href="{% url 'edit_student' student.id %}">Редактировать</a> |
+                        <a href="{% url 'delete_student' student.id %}">Удалить</a>
+                    </div>
+                </li>
+            {% empty %}
+                <li>Студентов пока нет</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

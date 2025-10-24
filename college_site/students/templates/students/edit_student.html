@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать студента</title>
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+    <h1>Редактировать студента</h1>
+
+    <form method="POST" enctype="multipart/form-data" class="student-form">
+        {% csrf_token %}
+        
+        <label>Имя:</label>
+        <input type="text" name="first_name" value="{{ student.first_name }}" required><br><br>
+
+        <label>Фамилия:</label>
+        <input type="text" name="last_name" value="{{ student.last_name }}" required><br><br>
+
+        <label>Возраст:</label>
+        <input type="number" name="age" value="{{ student.age }}" required><br><br>
+
+        <!-- ✅ Группа (Select) -->
+        <label>Группа:</label>
+        <select name="group">
+            <option value="">-- Выберите группу --</option>
+            {% for g in groups %}
+                <option value="{{ g.id }}" {% if student.group and student.group.id == g.id %}selected{% endif %}>
+                    {{ g.name }}
+                </option>
+            {% endfor %}
+        </select><br><br>
+
+        <!-- ✅ Клубы (Checkboxes) -->
+        <label>Клубы:</label><br>
+        {% for c in clubs %}
+            <input type="checkbox" name="clubs" value="{{ c.id }}"
+                   {% if c in student.clubs.all %}checked{% endif %}> {{ c.name }}<br>
+        {% endfor %}
+        <br>
+
+        <!-- ✅ Фото -->
+        <label>Фото:</label><br>
+        {% if student.photo %}
+            <img src="{{ student.photo.url }}" width="100" alt="Фото {{ student.first_name }}"><br>
+        {% endif %}
+        <input type="file" name="photo"><br><br>
+
+        <button type="submit">💾 Сохранить</button>
+    </form>
+
+    <br>
+    <a href="{% url 'student_list' %}" class="back-link">⬅ Назад</a>
+</body>
+</html>
